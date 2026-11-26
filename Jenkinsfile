@@ -1,3 +1,4 @@
+
 pipeline {
     agent any
 
@@ -5,8 +6,8 @@ pipeline {
         stage('Verify Docker') {
             steps {
                 sh '''
-                  docker version
-                  docker ps
+                    docker version
+                    docker ps
                 '''
             }
         }
@@ -20,8 +21,8 @@ pipeline {
         stage('Run Container') {
             steps {
                 sh '''
-                  docker rm -f flower-backend || true
-                  docker run -d -p 3000:3000 --name flower-backend flower-backend
+                    docker rm -f flower-backend || true
+                    docker run -d -p 3000:3000 --name flower-backend flower-backend
                 '''
             }
         }
