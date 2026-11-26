@@ -5,9 +5,8 @@ pipeline {
     stages {
         stage('Verify Docker') {
             steps {
-                sh '''
-                    docker version
-                    docker ps
+                sh 'docker version'
+                sh 'docker ps'
             }
         }
 
@@ -19,9 +18,8 @@ pipeline {
 
         stage('Run Container') {
             steps {
-                sh '''
-                    docker rm -f flower-backend || true
-                    docker run -d -p 3000:3000 --name flower-backend flower-backend
+                sh 'docker rm -f flower-backend || true'
+                sh 'docker run -d -p 3000:3000 --name flower-backend flower-backend'
             }
         }
     }
