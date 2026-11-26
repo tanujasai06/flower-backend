@@ -8,7 +8,6 @@ pipeline {
                 sh '''
                     docker version
                     docker ps
-                
             }
         }
 
@@ -23,7 +22,6 @@ pipeline {
                 sh '''
                     docker rm -f flower-backend || true
                     docker run -d -p 3000:3000 --name flower-backend flower-backend
-                
             }
         }
     }
